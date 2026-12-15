@@ -10,7 +10,7 @@ Built by [Kamil Slodki](https://www.linkedin.com/in/kamilslodki/) · Valencia, S
 |:---:|:---:|:---:|
 | plus 68 deliberately broken versions of the code, all caught (10 Dec 2026) | across 60 held-out sentences, with a language model interpreting | network cut, request repeated, state rebuilt from history; 10 runs each (11 Dec 2026) |
 
-[Watch the 45-second video](assets/demo.mp4) (recorded from the running prototype, no sound)
+[Watch the 45-second video](assets/demo.mp4) (recorded from the running prototype, no sound) · [Technical deep dive](docs/technical-deep-dive.md) (invariants, write path, failure modes, path to production)
 
 > **What this is.** A working prototype with one prepared place and one invented memory. It runs locally; there is no public deployment. The source code is private: this repository shows the behaviour, the architecture and the engineering decisions. The imagery is AI-generated and labelled as such on screen.
 
@@ -49,6 +49,21 @@ This prototype is built around one promise that can be checked: **one correction
 
 *The record behind the scene: every detail, where it came from, what the last change touched, and the history.*
 
+## The guarantees, on screen
+
+The page has a "Try to break it" panel so a visitor can attack the guarantees rather than take them on trust.
+
+![Try to break it: lost response, repeated request and rebuild](assets/screenshots/08-try-to-break-it.png)
+
+*Cut the network: the correction was saved once and the retry came back as "repeated". Send it again three times: no new version. Rebuild from history: the same fingerprint, chain intact.*
+
+| | |
+|---|---|
+| ![A hidden detail](assets/screenshots/09-hidden-everywhere.png) | ![Verified deletion](assets/screenshots/10-verified-deletion.png) |
+| "Leave the dog out": gone from the scene and the list, still in the history, never shown or spoken | "Delete my world": every place where it was kept is counted again afterwards (table names blurred) |
+| ![Schematic engine](assets/screenshots/11-engine-schematic.png) | ![Illustrated engine](assets/screenshots/12-engine-illustrated.png) |
+| The same record, drawn as a schematic | and as an illustration. Engines receive a plan, never the record |
+
 ## Architecture
 
 ```mermaid
@@ -65,7 +80,7 @@ flowchart LR
     E --> UI
 ```
 
-The interpreter has no database connection. It receives text and returns proposals. That boundary, not the wording of a prompt, is what stops a model from writing. Context and container views, and the two main flows, are in [docs/architecture.md](docs/architecture.md).
+The interpreter has no database connection. It receives text and returns proposals. That boundary, not the wording of a prompt, is what stops a model from writing. Context and container views, and the two main flows, are in [docs/architecture.md](docs/architecture.md). The write transaction, the confirmation state machine, the database roles and the failure modes are in [docs/technical-deep-dive.md](docs/technical-deep-dive.md).
 
 ## Stack
 
@@ -177,4 +192,4 @@ Kamil Slodki · SatData Solutions · Valencia, Spain
 
 ---
 
-<sub>© 2026 Kamil Slodki. All rights reserved. No licence is granted to use, copy or modify this material or the design it describes. Last updated: 14 December 2026.</sub>
+<sub>© 2026 Kamil Slodki. All rights reserved. No licence is granted to use, copy or modify this material or the design it describes. Last updated: 15 December 2026.</sub>
