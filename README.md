@@ -2,7 +2,7 @@
 
 **A conversational system that turns a described place into a living scene, where a language model can only propose, deterministic code validates, and nothing changes until the person hears the change read back and says yes. Every confirmed change goes to an append-only, hash-chained history that the scene can be rebuilt from.**
 
-Built by [Kamil Slodki](https://www.linkedin.com/in/kamilslodki/) · Valencia, Spain
+Built by [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/) · Valencia, Spain
 
 ![One sentence changes one boat. Everything else stays where it was.](assets/correction.gif)
 
@@ -188,7 +188,7 @@ Contracts before code, recorded decisions, and an architecture document that say
 ## Contact
 
 Kamil Slodki · SatData Solutions · Valencia, Spain
-[solutions.satdata@gmail.com](mailto:solutions.satdata@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kamilslodki/) · [More work](https://github.com/KamilSlodki/satdata-portfolio)
+[solutions.satdata@gmail.com](mailto:solutions.satdata@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kamil-adrian-slodki/) · [More work](https://github.com/KamilSlodki/satdata-portfolio)
 
 ---
 
